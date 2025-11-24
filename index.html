@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Government Portals Directory</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="BG.png">
+    <link rel="shortcut icon" type="image/png" href="BG.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6.5.1 - Latest Stable -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    
+    <!-- Organization Branding Bar -->
+    <div class="org-branding-bar">
+        <div class="org-branding-content">
+            <div class="org-logo-group">
+                <img src="BGT.png" alt="Beyond Guidance" class="org-logo">
+                <div class="org-divider"></div>
+                <img src="IICT.png" alt="Islamic Information Centre" class="org-logo">
+            </div>
+            <div class="org-text">
+                <span class="org-initiative">A Beyond Guidance Initiative</span>
+                <span class="org-separator">•</span>
+                <span class="org-by">Islamic Information Centre</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation Bar -->
+    <nav class="main-navbar">
+        <div class="navbar-content" id="navbarContent">
+            <div class="navbar-filters">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search portals by name or description...">
+                    <button id="clearSearchBtn" class="clear-search-btn" style="display: none;" title="Clear search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="navbar-actions">
+                <a href="career-assessment.html" class="navbar-btn career-path-btn">
+                    <i class="fas fa-compass"></i>
+                    <span>Career Path</span>
+                </a>
+                <button id="ai-assistant-btn" class="navbar-btn ai-assistant" aria-label="Open AI Assistant">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Assistant</span>
+                </button>
+                <a href="constitution.html" class="navbar-btn preamble">
+                    <i class="fas fa-book-open"></i>
+                    <span>Constitution</span>
+                </a>
+                <a href="about.html" class="navbar-btn about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About Us</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <button id="mobile-ai-assistant-btn" class="mobile-nav-item" aria-label="Open AI Assistant">
+            <i class="fas fa-robot"></i>
+            <span>AI Bot</span>
+        </button>
+        <a href="career-assessment.html" class="mobile-nav-item">
+            <i class="fas fa-briefcase"></i>
+            <span>Careers</span>
+        </a>
+        <a href="constitution.html" class="mobile-nav-item">
+            <i class="fas fa-book-open"></i>
+            <span>Constitution</span>
+        </a>
+        <a href="about.html" class="mobile-nav-item">
+            <i class="fas fa-info-circle"></i>
+            <span>About</span>
+        </a>
+    </nav>
+
+    <main id="main" class="main-container">
+        <section class="main-content">
+            <header>
+                <div class="header-inner">
+                    <div class="hero-text">
+                        <span class="hero-tag"><i class="fas fa-landmark"></i> Government Portal Directory</span>
+                        <h1>SATYAMEWA JAYATE</h1>
+                        <p class="hero-subtitle">Developed by Islamic Information Centre</p>
+                        <p class="hero-description">Access 90+ verified government portals for education, healthcare, employment, welfare schemes, grievance redressal, legal aid, and citizen services. Your gateway to transparent governance and public services across India.</p>
+                        <div class="hero-meta" role="list">
+                            <div class="hero-meta-item" role="listitem">
+                                <i class="fas fa-globe-asia"></i>
+                                <span>80+ verified portals</span>
+                            </div>
+                            <div class="hero-meta-item" role="listitem">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Trusted government sources</span>
+                            </div>
+                            <div class="hero-meta-item" role="listitem">
+                                <i class="fas fa-clock"></i>
+                                <span>Updated weekly</span>
+                            </div>
+                        </div>
+                        <!-- Hero Search Bar -->
+                        <div class="hero-search-container">
+                            <div class="hero-search-wrapper">
+                                <i class="fas fa-search hero-search-icon"></i>
+                                <input 
+                                    type="text" 
+                                    id="heroSearchInput" 
+                                    class="hero-search-input" 
+                                    placeholder="Search for Aadhaar, PAN, Passport, Scholarships..."
+                                    autocomplete="off"
+                                />
+                                <button class="hero-search-btn">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                            <div id="heroAutocomplete" class="hero-autocomplete"></div>
+                        </div>
+                        
+                        <!-- Popular Quick Links -->
+                        <div class="popular-quick-links">
+                            <span class="quick-links-label">Popular:</span>
+                            <button class="quick-link-chip" onclick="quickSearch('aadhaar')">
+                                <i class="fas fa-fingerprint"></i> Aadhaar
+                            </button>
+                            <button class="quick-link-chip" onclick="quickSearch('pan')">
+                                <i class="fas fa-id-badge"></i> PAN
+                            </button>
+                            <button class="quick-link-chip" onclick="quickSearch('passport')">
+                                <i class="fas fa-passport"></i> Passport
+                            </button>
+                            <button class="quick-link-chip" onclick="quickSearch('scholarship')">
+                                <i class="fas fa-graduation-cap"></i> Scholarships
+                            </button>
+                            <button class="quick-link-chip" onclick="quickSearch('epfo')">
+                                <i class="fas fa-piggy-bank"></i> EPFO
+                            </button>
+                            <button class="quick-link-chip" onclick="quickSearch('digilocker')">
+                                <i class="fas fa-folder-open"></i> DigiLocker
+                            </button>
+                        </div>
+                        
+                        <div class="hero-actions">
+                            <a href="#priorityPortalsGrid" class="hero-cta primary">
+                                <i class="fas fa-star"></i>
+                                View Top Portals
+                            </a>
+                            <a href="#cardsContainer" class="hero-cta ghost">
+                                <i class="fas fa-compass"></i>
+                                Browse All
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Startup Schemes Sliding Panel (Slides from LEFT) -->
+            <div class="sliding-panel startup-panel" id="startupPanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-rocket"></i> Startup & Business Schemes</h2>
+                    <button class="panel-close" onclick="toggleStartupPanel()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="panel-content" id="startupPanelContent">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Government Portals Sliding Panel (Slides from RIGHT) -->
+            <div class="sliding-panel portals-panel" id="portalsPanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-landmark"></i> Most Used Government Portals</h2>
+                    <button class="panel-close" onclick="togglePortalsPanel()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="panel-content" id="portalsPanelContent">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Government Examinations Sliding Panel (Slides from BOTTOM) -->
+            <div class="sliding-panel exams-panel" id="examsPanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Government Examination Portals</h2>
+                    <button class="panel-close" onclick="toggleExamsPanel()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="panel-content" id="examsPanelContent">
+                    <!-- Content will be loaded by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Overlay for panels -->
+            <div class="panel-overlay" id="panelOverlay" onclick="closeAllPanels()"></div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-number" id="totalPortals">0</div>
+                    <div class="stat-label">Total Portals</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="activeFilters">0</div>
+                    <div class="stat-label">Active Filters</div>
+                </div>
+                <!-- 'Last Updated' stat removed -->
+            </div>
+            
+            <!-- Triple Accordion Buttons -->
+            <div class="dual-accordion-section">
+                <div class="dual-accordion-triggers">
+                    <button class="accordion-trigger startup-trigger" onclick="toggleStartupPanel()">
+                        <div class="trigger-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="trigger-content">
+                            <span class="trigger-title">Startup Schemes</span>
+                            <span class="trigger-subtitle">30+ Funding Programs</span>
+                        </div>
+                        <i class="fas fa-chevron-right trigger-arrow"></i>
+                    </button>
+                    
+                    <button class="accordion-trigger exams-trigger" onclick="toggleExamsPanel()">
+                        <div class="trigger-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="trigger-content">
+                            <span class="trigger-title">Exam Portals</span>
+                            <span class="trigger-subtitle">National & State Exams</span>
+                        </div>
+                        <i class="fas fa-chevron-up trigger-arrow"></i>
+                    </button>
+                    
+                    <button class="accordion-trigger portals-trigger" onclick="togglePortalsPanel()">
+                        <div class="trigger-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div class="trigger-content">
+                            <span class="trigger-title">Most Used Portals</span>
+                            <span class="trigger-subtitle">Quick Access</span>
+                        </div>
+                        <i class="fas fa-chevron-left trigger-arrow"></i>
+                    </button>
+                </div>
+                
+                <!-- Comparison Buttons -->
+                <div class="comparison-buttons-container">
+                    <button class="comparison-trigger-btn startup-compare-btn" onclick="openStartupComparison()">
+                        <div class="comparison-icon-group">
+                            <i class="fas fa-rocket"></i>
+                            <i class="fas fa-balance-scale"></i>
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <span class="comparison-text">Compare Startup Schemes</span>
+                    </button>
+                    
+                    <button class="comparison-trigger-btn exam-compare-btn" onclick="openExamComparison()">
+                        <div class="comparison-icon-group">
+                            <i class="fas fa-graduation-cap"></i>
+                            <i class="fas fa-balance-scale"></i>
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <span class="comparison-text">Compare Exam Portals</span>
+                    </button>
+                </div>
+            </div>
+            <div class="section-intro">
+                <div class="section-copy">
+                    <p class="eyebrow">Explore directories</p>
+                    <h2>Curated government resources</h2>
+                    <p>Discover verified schemes, citizen services, and technology portals with clear guidance on how to access them.</p>
+                    <div class="section-highlights" role="list">
+                        <span class="section-chip" role="listitem"><i class="fas fa-bolt"></i> Instant search</span>
+                        <span class="section-chip" role="listitem"><i class="fas fa-layer-group"></i> Category curation</span>
+                        <span class="section-chip" role="listitem"><i class="fas fa-download"></i> One-click export</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Loader for card rendering -->
+            <div id="loader" class="loader" aria-hidden="true" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            
+            <!-- ⭐ PRIORITY PORTALS SECTION -->
+            <section class="priority-portals-section">
+                <div class="priority-header">
+                    <div class="priority-title-group">
+                        <span class="priority-tag">
+                            <i class="fas fa-star"></i> ESSENTIAL SERVICES
+                        </span>
+                        <h2 class="priority-title">Most Used Government Portals</h2>
+                        <p class="priority-subtitle">Quick access to India's most important government services - used by millions daily</p>
+                    </div>
+                </div>
+                
+                <div class="priority-portals-grid" id="priorityPortalsGrid">
+                    <!-- Priority portals will be loaded here by JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Acts & Laws Section -->
+            <section class="portal-section active" id="acts-section">
+                <button class="section-header" data-section="acts" onclick="toggleSection('acts-section')">
+                    <div class="section-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <div class="section-title-group">
+                        <h2 class="section-title">Acts & Laws</h2>
+                        <p class="section-subtitle">Constitutional rights, legal frameworks, and governance laws</p>
+                    </div>
+                    <i class="fas fa-chevron-down section-toggle"></i>
+                </button>
+                <div class="section-content" id="acts-content">
+                    <div class="acts-grid" id="actsContainer"></div>
+                </div>
+            </section>
+            
+            <!-- Schemes Section -->
+            <section class="portal-section active" id="schemes-section">
+                <button class="section-header" data-section="schemes" onclick="toggleSection('schemes-section')">
+                    <div class="section-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="section-title-group">
+                        <h2 class="section-title">Government Schemes</h2>
+                        <p class="section-subtitle">Welfare programs, subsidies, and benefit schemes</p>
+                    </div>
+                    <i class="fas fa-chevron-down section-toggle"></i>
+                </button>
+                <div class="section-content" id="schemes-content">
+                    <div class="schemes-grid" id="schemesContainer"></div>
+                </div>
+            </section>
+            
+            <!-- Applications Section -->
+            <section class="portal-section active" id="applications-section">
+                <button class="section-header" data-section="applications" onclick="toggleSection('applications-section')">
+                    <div class="section-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="section-title-group">
+                        <h2 class="section-title">Applications & Services</h2>
+                        <p class="section-subtitle">Apply for documents, licenses, and government services</p>
+                    </div>
+                    <i class="fas fa-chevron-down section-toggle"></i>
+                </button>
+                <div class="section-content" id="applications-content">
+                    <div class="applications-grid" id="applicationsContainer"></div>
+                </div>
+            </section>
+            
+            <!-- Complaints & Grievances Section -->
+            <section class="portal-section active" id="complaints-section">
+                <button class="section-header" data-section="complaints" onclick="toggleSection('complaints-section')">
+                    <div class="section-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="section-title-group">
+                        <h2 class="section-title">Complaints & Grievances</h2>
+                        <p class="section-subtitle">File complaints, track grievances, and seek redressal</p>
+                    </div>
+                    <i class="fas fa-chevron-down section-toggle"></i>
+                </button>
+                <div class="section-content" id="complaints-content">
+                    <div class="complaints-grid" id="complaintsContainer"></div>
+                </div>
+            </section>
+            
+            <!-- Other Portals Section -->
+            <section class="portal-section active" id="other-section">
+                <button class="section-header" data-section="other" onclick="toggleSection('other-section')">
+                    <div class="section-icon">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <div class="section-title-group">
+                        <h2 class="section-title">Other Services</h2>
+                        <p class="section-subtitle">Additional government portals and resources</p>
+                    </div>
+                    <i class="fas fa-chevron-down section-toggle"></i>
+                </button>
+                <div class="section-content" id="other-content">
+                    <div id="cardsContainer" class="cards-container" aria-live="polite" aria-busy="false">
+                        <!-- Cards will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+            <!-- Live region for announcements (search results, category changes) -->
+            <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+            <div class="pagination">
+                <button id="prevBtn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logos">
+                        <img src="BGT.png" alt="Beyond Guidance Logo" class="footer-logo-img">
+                        <img src="IICT.png" alt="Islamic Information Centre Logo" class="footer-logo-img">
+                    </div>
+                    <div class="footer-brand-text">
+                        <h3>Beyond Guidance</h3>
+                        <p>An Initiative by Islamic Information Centre</p>
+                    </div>
+                </div>
+                <div class="footer-description">
+                    <p>Empowering citizens with comprehensive access to government portals, schemes, and services. Making governance transparent and accessible for all.</p>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <!-- Helpline & Support Section -->
+            <div class="footer-support-section">
+                <h4><i class="fas fa-headset"></i> Get In Touch</h4>
+                <div class="support-grid">
+                    <div class="support-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="support-details">
+                            <strong>Call/SMS/WhatsApp</strong>
+                            <span>9845289298</span>
+                        </div>
+                    </div>
+                    <div class="support-item">
+                        <i class="fas fa-university"></i>
+                        <div class="support-details">
+                            <strong>Organization</strong>
+                            <span>Islamic Information Centre</span>
+                        </div>
+                    </div>
+                    <div class="support-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="support-details">
+                            <strong>Established</strong>
+                            <span>Since 2010</span>
+                        </div>
+                    </div>
+                    <div class="support-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="support-details">
+                            <strong>Location</strong>
+                            <span>Bengaluru, Karnataka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <!-- Social Media & Quick Links -->
+            <div class="footer-social-section">
+                <div class="social-media">
+                    <h4><i class="fas fa-share-alt"></i> Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://whatsapp.com/channel/0029Va9dzuyBKfhzEKytbF1X" target="_blank" class="social-link whatsapp" aria-label="WhatsApp Channel" title="WhatsApp Channel">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://youtube.com/c/IICBengaluru" target="_blank" class="social-link youtube" aria-label="YouTube" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.iicblr.co.in" target="_blank" class="social-link website" aria-label="Website" title="Website">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                        <a href="https://twitter.com/Centreblr" target="_blank" class="social-link twitter" aria-label="Twitter" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/iic_bengaluru?igshid=NTc4MTIwNjQ2YQ==" target="_blank" class="social-link instagram" aria-label="Instagram" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-quick-actions">
+                    <button class="footer-action-btn" onclick="downloadPortalList()">
+                        <i class="fas fa-download"></i>
+                        <span>Download Portal List</span>
+                    </button>
+                    <button class="footer-action-btn" onclick="window.print()">
+                        <i class="fas fa-print"></i>
+                        <span>Print Page</span>
+                    </button>
+                    <button class="footer-action-btn" onclick="shareWebsite()">
+                        <i class="fas fa-share-nodes"></i>
+                        <span>Share Website</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    <p>Developed with <i class="fas fa-heart"></i> by <strong>Beyond Guidance</strong></p>
+                    <p class="footer-org">Islamic Information Centre © 2025</p>
+                </div>
+                <div class="footer-links">
+                    <a href="constitution.html" class="footer-link">
+                        <i class="fas fa-book-open"></i> Constitution
+                    </a>
+                    <a href="about.html" class="footer-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </a>
+                    <a href="index.html" class="footer-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#" class="footer-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                        <i class="fas fa-arrow-up"></i> Back to Top
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for detailed portal information -->
+    <div id="portalModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <span id="modalCategory" class="modal-category"></span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3><i class="fas fa-info-circle"></i> Overview</h3>
+                    <p id="modalDescription"></p>
+                </div>
+                <div class="modal-section">
+                    <h3><i class="fas fa-list-ol"></i> Steps to Apply</h3>
+                    <ol id="modalSteps" class="steps-list"></ol>
+                </div>
+                <div class="modal-section">
+                    <h3><i class="fas fa-link"></i> Access Portal</h3>
+                    <a id="modalLink" href="#" target="_blank" class="modal-button">
+                        <i class="fas fa-external-link-alt"></i> Visit Portal
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to top button (themed) -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Startup Comparison Modal -->
+    <div id="startupComparisonModal" class="comparison-modal">
+        <div class="modal-overlay" onclick="closeStartupComparison()"></div>
+        <div class="comparison-modal-content">
+            <button class="modal-close" onclick="closeStartupComparison()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="comparison-header startup-header">
+                <h2><i class="fas fa-rocket"></i> Compare Startup Schemes</h2>
+                <p>Select multiple startup schemes to compare and find the best funding option for you</p>
+            </div>
+            
+            <div class="comparison-body single-column">
+                <div class="comparison-grid" id="startupComparisonGrid">
+                    <!-- Startup cards will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="comparison-footer">
+                <div class="selection-info">
+                    <span id="startupSelectionCount">0 schemes selected</span>
+                </div>
+                <div class="footer-actions">
+                    <button class="comparison-action-btn clear-btn" onclick="clearStartupSelection()">
+                        <i class="fas fa-eraser"></i> Clear All
+                    </button>
+                    <button class="comparison-action-btn compare-btn startup-btn" onclick="showStartupComparison()">
+                        <i class="fas fa-chart-bar"></i> Compare Selected
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Comparison Modal -->
+    <div id="examComparisonModal" class="comparison-modal">
+        <div class="modal-overlay" onclick="closeExamComparison()"></div>
+        <div class="comparison-modal-content">
+            <button class="modal-close" onclick="closeExamComparison()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="comparison-header exam-header">
+                <h2><i class="fas fa-graduation-cap"></i> Compare Exam Portals</h2>
+                <p>Select multiple exam portals to compare and choose the right career path</p>
+            </div>
+            
+            <div class="comparison-body single-column">
+                <div class="comparison-grid" id="examComparisonGrid">
+                    <!-- Exam cards will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="comparison-footer">
+                <div class="selection-info">
+                    <span id="examSelectionCount">0 exams selected</span>
+                </div>
+                <div class="footer-actions">
+                    <button class="comparison-action-btn clear-btn" onclick="clearExamSelection()">
+                        <i class="fas fa-eraser"></i> Clear All
+                    </button>
+                    <button class="comparison-action-btn compare-btn exam-btn" onclick="showExamComparison()">
+                        <i class="fas fa-chart-bar"></i> Compare Selected
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Startup Results Modal -->
+    <div id="startupResultsModal" class="comparison-modal results-modal">
+        <div class="modal-overlay" onclick="closeStartupResults()"></div>
+        <div class="comparison-results-content">
+            <button class="modal-close" onclick="closeStartupResults()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="results-header startup-results-header">
+                <h2><i class="fas fa-rocket"></i> Startup Schemes Comparison</h2>
+            </div>
+            
+            <div class="results-body" id="startupResultsBody">
+                <!-- Results will be displayed here -->
+            </div>
+            
+            <div class="results-footer">
+                <button class="comparison-action-btn" onclick="closeStartupResults()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="comparison-action-btn" onclick="downloadStartupComparison()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Results Modal -->
+    <div id="examResultsModal" class="comparison-modal results-modal">
+        <div class="modal-overlay" onclick="closeExamResults()"></div>
+        <div class="comparison-results-content">
+            <button class="modal-close" onclick="closeExamResults()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="results-header exam-results-header">
+                <h2><i class="fas fa-graduation-cap"></i> Exam Portals Comparison</h2>
+            </div>
+            
+            <div class="results-body" id="examResultsBody">
+                <!-- Results will be displayed here -->
+            </div>
+            
+            <div class="results-footer">
+                <button class="comparison-action-btn" onclick="closeExamResults()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="comparison-action-btn" onclick="downloadExamComparison()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Modal -->
+    <div id="chatbot-modal" class="chatbot-modal">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <div class="chatbot-header-left">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <h3>AI Assistant</h3>
+                        <span class="chatbot-status"><i class="fas fa-circle" style="color: #6b7280;"></i> Loading...</span>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatbot-close" aria-label="Close chatbot">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbot-messages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+            
+            <div class="chatbot-input-container">
+                <input 
+                    type="text" 
+                    id="chatbot-input" 
+                    class="chatbot-input" 
+                    placeholder="Ask me anything about government portals..."
+                    autocomplete="off"
+                />
+                <button id="chatbot-send" class="chatbot-send-btn" aria-label="Send message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-footer">
+                <small>Powered by AI • Runs in your browser</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

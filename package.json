@@ -1,0 +1,15 @@
+{
+  "name": "beyond-governance",
+  "version": "1.0.0",
+  "description": "Government Portal Directory - Static Website with AI Assistant",
+  "main": "index.html",
+  "keywords": [
+    "government",
+    "portals",
+    "directory",
+    "static-site",
+    "ai-assistant"
+  ],
+  "author": "Beyond Guidance - Islamic Information Centre",
+  "license": "ISC"
+}

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment & Roadmap | Find Your Path</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="BG.png">
+    <link rel="shortcut icon" type="image/png" href="BG.png">
+    
+    <link rel="stylesheet" href="career-assessment.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <!-- Organization Branding Bar -->
+    <div class="org-branding-bar">
+        <div class="org-branding-content">
+            <div class="org-logo-group">
+                <img src="BGT.png" alt="Beyond Guidance" class="org-logo">
+                <div class="org-divider"></div>
+                <img src="IICT.png" alt="Islamic Information Centre" class="org-logo">
+            </div>
+            <div class="org-text">
+                <span class="org-initiative">A Beyond Guidance Initiative</span>
+                <span class="org-separator">•</span>
+                <span class="org-by">Islamic Information Centre</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-navbar">
+        <div class="navbar-content">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="constitution.html" class="nav-link">
+                <i class="fas fa-book-open"></i> Constitution
+            </a>
+            <a href="about.html" class="nav-link">
+                <i class="fas fa-info-circle"></i> About
+            </a>
+        </div>
+    </nav>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="switchTab('explorer')">
+                <i class="fas fa-briefcase"></i>
+                <span>Explore Careers</span>
+            </button>
+            <button class="tab-btn" onclick="switchTab('assessment')">
+                <i class="fas fa-compass"></i>
+                <span>Career Assessment</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Career Explorer Section -->
+    <div id="explorerSection" class="tab-section active">
+        <!-- Hero Section -->
+        <section class="explorer-hero">
+            <div class="hero-content">
+                <h1><i class="fas fa-briefcase"></i> Career Explorer</h1>
+                <p>Discover 20+ career paths with detailed insights on requirements, salaries, benefits, and growth opportunities</p>
+                
+                <!-- Search and Filter -->
+                <div class="search-filter-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="careerSearch" placeholder="Search careers...">
+                    </div>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business & Finance</option>
+                        <option value="education">Education</option>
+                        <option value="creative">Creative & Design</option>
+                        <option value="media">Media & Communication</option>
+                        <option value="science">Science & Research</option>
+                        <option value="law">Legal</option>
+                        <option value="trades">Skilled Trades</option>
+                        <option value="arts">Arts & Performance</option>
+                        <option value="social">Social Services</option>
+                        <option value="hospitality">Hospitality & Tourism</option>
+                        <option value="environment">Environmental & Agriculture</option>
+                        <option value="sports">Sports & Fitness</option>
+                    </select>
+                    <select id="salaryFilter" class="filter-select">
+                        <option value="all">All Salaries</option>
+                        <option value="high">High (₹10L+)</option>
+                        <option value="medium">Medium (₹5-10L)</option>
+                        <option value="entry">Entry (₹3-5L)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Cards Grid -->
+        <section class="careers-section">
+            <div class="careers-container" id="careersContainer">
+                <!-- Career cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Career Detail Modal -->
+        <div id="careerModal" class="career-modal">
+            <div class="modal-overlay" onclick="closeCareerModal()"></div>
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeCareerModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="modalBody">
+                    <!-- Career details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assessment Container -->
+    <div id="assessmentSection" class="tab-section assessment-container">
+        
+        <!-- Step 1: Welcome & Goal Selection -->
+        <section id="step-welcome" class="assessment-step active">
+            <div class="step-content">
+                <div class="welcome-header">
+                    <div class="welcome-icon">
+                        <i class="fas fa-compass"></i>
+                    </div>
+                    <h1>Discover Your Career Path</h1>
+                    <p class="welcome-subtitle">A comprehensive assessment to help you understand your strengths, identify opportunities, and create a personalized roadmap to success</p>
+                </div>
+
+                <div class="goal-selection">
+                    <h2>What do you aspire to become?</h2>
+                    <p class="section-desc">Select your primary career goal to get started</p>
+                    
+                    <div class="goal-cards">
+                        <div class="goal-card" onclick="selectGoal('entrepreneur')">
+                            <div class="goal-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3>Entrepreneur</h3>
+                            <p>Start and grow your own business</p>
+                            <ul class="goal-features">
+                                <li>Business planning</li>
+                                <li>Funding opportunities</li>
+                                <li>Market strategies</li>
+                            </ul>
+                        </div>
+
+                        <div class="goal-card" onclick="selectGoal('government-job')">
+                            <div class="goal-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <h3>Government Job</h3>
+                            <p>Secure a stable government position</p>
+                            <ul class="goal-features">
+                                <li>Exam preparation</li>
+                                <li>Career stability</li>
+                                <li>Public service</li>
+                            </ul>
+                        </div>
+
+                        <div class="goal-card" onclick="selectGoal('private-sector')">
+                            <div class="goal-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Private Sector</h3>
+                            <p>Build a corporate career</p>
+                            <ul class="goal-features">
+                                <li>Skill development</li>
+                                <li>Career growth</li>
+                                <li>Industry expertise</li>
+                            </ul>
+                        </div>
+
+                        <div class="goal-card" onclick="selectGoal('professional')">
+                            <div class="goal-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>Professional</h3>
+                            <p>Doctor, Engineer, Lawyer, etc.</p>
+                            <ul class="goal-features">
+                                <li>Specialized training</li>
+                                <li>Professional license</li>
+                                <li>Expert status</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Personal Information -->
+        <section id="step-personal" class="assessment-step">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-progress">
+                        <span class="progress-text">Step 1 of 4</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <h2>Tell us about yourself</h2>
+                    <p>This helps us personalize your assessment</p>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="userName" placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="userAge" placeholder="Enter your age" min="15" max="60">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Education Level</label>
+                        <select id="educationLevel">
+                            <option value="">Select your education level</option>
+                            <option value="10th">10th Standard</option>
+                            <option value="12th">12th Standard</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="undergraduate">Undergraduate</option>
+                            <option value="graduate">Graduate</option>
+                            <option value="postgraduate">Postgraduate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Field of Study/Interest</label>
+                        <input type="text" id="fieldOfStudy" placeholder="e.g., Engineering, Commerce, Arts">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Location (State)</label>
+                        <select id="userState">
+                            <option value="">Select your state</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn-secondary" onclick="goToStep('welcome')">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn-primary" onclick="validatePersonalInfo()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Psychological Assessment -->
+        <section id="step-assessment" class="assessment-step">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-progress">
+                        <span class="progress-text">Step 2 of 4</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                    <h2>Psychological Assessment</h2>
+                    <p>Answer honestly to get accurate insights about your strengths and areas for growth</p>
+                </div>
+
+                <div class="questions-container" id="questionsContainer">
+                    <!-- Questions will be loaded dynamically -->
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" onclick="goToStep('personal')">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" onclick="calculateResults()">
+                        View Results <i class="fas fa-chart-line"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Results & Analysis -->
+        <section id="step-results" class="assessment-step">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-progress">
+                        <span class="progress-text">Step 3 of 4</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <h2>Your Assessment Results</h2>
+                    <p>Based on your responses, here's what we discovered</p>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <!-- Results will be displayed here -->
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" onclick="goToStep('assessment')">
+                        <i class="fas fa-arrow-left"></i> Retake Assessment
+                    </button>
+                    <button class="btn-primary" onclick="goToStep('roadmap')">
+                        View Roadmap <i class="fas fa-route"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 5: Personalized Roadmap -->
+        <section id="step-roadmap" class="assessment-step">
+            <div class="step-content">
+                <div class="step-header">
+                    <div class="step-progress">
+                        <span class="progress-text">Step 4 of 4</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <h2>Your Personalized Roadmap</h2>
+                    <p>A step-by-step guide to achieve your career goals</p>
+                </div>
+
+                <div class="roadmap-container" id="roadmapContainer">
+                    <!-- Roadmap will be displayed here -->
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn-secondary" onclick="downloadRoadmap()">
+                        <i class="fas fa-download"></i> Download Roadmap
+                    </button>
+                    <button class="btn-primary" onclick="goToStep('welcome')">
+                        <i class="fas fa-redo"></i> Start New Assessment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>Developed with <i class="fas fa-heart"></i> by Beyond Guidance - Islamic Information Centre © 2025</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="constitution.html">Constitution</a>
+                <a href="about.html">About Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="career-explorer.js"></script>
+    <script src="career-assessment.js"></script>
+</body>
+</html>

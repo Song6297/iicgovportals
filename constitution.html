@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution of India - Interactive Guide</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="BG.png">
+    <link rel="shortcut icon" type="image/png" href="BG.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="constitution.css">
+</head>
+<body class="constitution-page">
+    <!-- Organization Branding Bar -->
+    <div class="org-branding-bar">
+        <div class="org-branding-content">
+            <div class="org-logo-group">
+                <img src="BGT.png" alt="Beyond Guidance" class="org-logo">
+                <div class="org-divider"></div>
+                <img src="IICT.png" alt="Islamic Information Centre" class="org-logo">
+            </div>
+            <div class="org-text">
+                <span class="org-initiative">A Beyond Guidance Initiative</span>
+                <span class="org-separator">•</span>
+                <span class="org-by">Islamic Information Centre</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Header -->
+    <header class="constitution-header">
+        <div class="header-content">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Portal
+            </a>
+            <div class="header-title">
+                <h1>Constitution of India</h1>
+                <p>The Supreme Law of the Land</p>
+            </div>
+            <div class="header-actions">
+                <button class="view-toggle-btn" onclick="toggleView()">
+                    <i class="fas fa-book-open"></i>
+                    <span id="viewToggleText">Simple View</span>
+                </button>
+                <button class="download-pdf-btn" onclick="window.print()">
+                    <i class="fas fa-download"></i>
+                    <span>Download PDF</span>
+                </button>
+                <button class="share-btn" onclick="shareConstitution()">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Share</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Preamble Section -->
+    <section class="preamble-hero" id="preamble">
+        <div class="preamble-container">
+            <div class="preamble-scroll">
+                <div class="scroll-header">
+                    <div class="ashoka-emblem">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h2>THE PREAMBLE</h2>
+                    <div class="adoption-date">Adopted on 26th November, 1949</div>
+                </div>
+                
+                <div class="preamble-text">
+                    <p class="opening-line">WE, THE PEOPLE OF INDIA,</p>
+                    <p>having solemnly resolved to constitute India into a</p>
+                    <p class="keywords">
+                        <span class="keyword">SOVEREIGN</span>
+                        <span class="keyword">SOCIALIST</span>
+                        <span class="keyword">SECULAR</span>
+                        <span class="keyword">DEMOCRATIC</span>
+                        <span class="keyword">REPUBLIC</span>
+                    </p>
+                    <p>and to secure to all its citizens:</p>
+                    
+                    <div class="preamble-values">
+                        <div class="value-item">
+                            <i class="fas fa-balance-scale"></i>
+                            <strong>JUSTICE</strong>
+                            <span>social, economic and political</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-dove"></i>
+                            <strong>LIBERTY</strong>
+                            <span>of thought, expression, belief, faith and worship</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-equals"></i>
+                            <strong>EQUALITY</strong>
+                            <span>of status and of opportunity</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-hands-helping"></i>
+                            <strong>FRATERNITY</strong>
+                            <span>assuring the dignity of the individual and the unity and integrity of the Nation</span>
+                        </div>
+                    </div>
+                    
+                    <p class="closing-line">IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Text View (Hidden by default) -->
+    <section class="simple-view-section" id="simpleView" style="display: none;">
+        <div class="simple-view-container">
+            <!-- Simple Rights & Duties -->
+            <div class="simple-book-structure">
+                <!-- Left Page: Fundamental Rights -->
+                <div class="simple-book-page left">
+                    <h2>
+                        <i class="fas fa-balance-scale"></i>
+                        Fundamental Rights
+                    </h2>
+                    <ul class="simple-rights-list">
+                        <li>
+                            <strong>Article 14: Equality before Law</strong>
+                            The State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.
+                        </li>
+                        <li>
+                            <strong>Article 15: Prohibition of Discrimination</strong>
+                            The State shall not discriminate against any citizen on grounds only of religion, race, caste, sex, place of birth or any of them.
+                        </li>
+                        <li>
+                            <strong>Article 16: Equality of Opportunity in Public Employment</strong>
+                            There shall be equality of opportunity for all citizens in matters relating to employment or appointment to any office under the State.
+                        </li>
+                        <li>
+                            <strong>Article 17: Abolition of Untouchability</strong>
+                            "Untouchability" is abolished and its practice in any form is forbidden.
+                        </li>
+                        <li>
+                            <strong>Article 18: Abolition of Titles</strong>
+                            No title, not being a military or academic distinction, shall be conferred by the State.
+                        </li>
+                        <li>
+                            <strong>Article 19: Protection of Six Rights</strong>
+                            All citizens shall have the right to freedom of speech and expression, assembly, association, movement, residence, and profession.
+                        </li>
+                        <li>
+                            <strong>Article 20: Protection in Respect of Conviction for Offences</strong>
+                            No person shall be convicted of any offence except for violation of a law in force at the time.
+                        </li>
+                        <li>
+                            <strong>Article 21: Protection of Life and Personal Liberty</strong>
+                            No person shall be deprived of his life or personal liberty except according to procedure established by law.
+                        </li>
+                        <li>
+                            <strong>Article 21A: Right to Education</strong>
+                            The State shall provide free and compulsory education to all children of the age of six to fourteen years.
+                        </li>
+                        <li>
+                            <strong>Article 22: Protection Against Arrest and Detention</strong>
+                            No person who is arrested shall be detained in custody without being informed of the grounds for such arrest.
+                        </li>
+                        <li>
+                            <strong>Article 23: Prohibition of Traffic in Human Beings and Forced Labour</strong>
+                            Traffic in human beings and forced labour are prohibited.
+                        </li>
+                        <li>
+                            <strong>Article 24: Prohibition of Employment of Children in Factories</strong>
+                            No child below the age of fourteen years shall be employed to work in any factory or mine.
+                        </li>
+                        <li>
+                            <strong>Article 25: Freedom of Conscience and Religion</strong>
+                            All persons are equally entitled to freedom of conscience and the right freely to profess, practice and propagate religion.
+                        </li>
+                        <li>
+                            <strong>Article 26: Freedom to Manage Religious Affairs</strong>
+                            Every religious denomination shall have the right to establish and maintain institutions for religious purposes.
+                        </li>
+                        <li>
+                            <strong>Article 27: Freedom from Taxation for Promotion of Religion</strong>
+                            No person shall be compelled to pay any taxes for the promotion of any particular religion.
+                        </li>
+                        <li>
+                            <strong>Article 28: Freedom from Religious Instruction</strong>
+                            No religious instruction shall be provided in any educational institution wholly maintained out of State funds.
+                        </li>
+                        <li>
+                            <strong>Article 29: Protection of Interests of Minorities</strong>
+                            Any section of citizens having a distinct language, script or culture shall have the right to conserve the same.
+                        </li>
+                        <li>
+                            <strong>Article 30: Right of Minorities to Establish Educational Institutions</strong>
+                            All minorities shall have the right to establish and administer educational institutions of their choice.
+                        </li>
+                        <li>
+                            <strong>Article 32: Right to Constitutional Remedies</strong>
+                            The right to move the Supreme Court for the enforcement of fundamental rights is guaranteed.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Page: Fundamental Duties -->
+                <div class="simple-book-page right">
+                    <h2>
+                        <i class="fas fa-hands-helping"></i>
+                        Fundamental Duties
+                    </h2>
+                    <ul class="simple-duties-list">
+                        <li>
+                            <strong>Duty 1:</strong>
+                            To abide by the Constitution and respect its ideals and institutions, the National Flag and the National Anthem.
+                        </li>
+                        <li>
+                            <strong>Duty 2:</strong>
+                            To cherish and follow the noble ideals which inspired our national struggle for freedom.
+                        </li>
+                        <li>
+                            <strong>Duty 3:</strong>
+                            To uphold and protect the sovereignty, unity and integrity of India.
+                        </li>
+                        <li>
+                            <strong>Duty 4:</strong>
+                            To defend the country and render national service when called upon to do so.
+                        </li>
+                        <li>
+                            <strong>Duty 5:</strong>
+                            To promote harmony and the spirit of common brotherhood amongst all the people of India.
+                        </li>
+                        <li>
+                            <strong>Duty 6:</strong>
+                            To value and preserve the rich heritage of our composite culture.
+                        </li>
+                        <li>
+                            <strong>Duty 7:</strong>
+                            To protect and improve the natural environment including forests, lakes, rivers and wildlife.
+                        </li>
+                        <li>
+                            <strong>Duty 8:</strong>
+                            To develop the scientific temper, humanism and the spirit of inquiry and reform.
+                        </li>
+                        <li>
+                            <strong>Duty 9:</strong>
+                            To safeguard public property and to abjure violence.
+                        </li>
+                        <li>
+                            <strong>Duty 10:</strong>
+                            To strive towards excellence in all spheres of individual and collective activity.
+                        </li>
+                        <li>
+                            <strong>Duty 11:</strong>
+                            To provide opportunities for education to children between the age of six and fourteen years.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive View (Default) -->
+    <div id="interactiveView">
+    
+    <!-- Quick Stats Bar -->
+    <section class="stats-section" id="stats"></section>
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+                <div class="stat-number">19</div>
+                <div class="stat-label">Fundamental Rights</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-hands-helping"></i></div>
+                <div class="stat-number">11</div>
+                <div class="stat-label">Fundamental Duties</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-number">395</div>
+                <div class="stat-label">Total Articles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-number">1949</div>
+                <div class="stat-label">Year Adopted</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container-const">
+            <div class="search-wrapper-const">
+                <i class="fas fa-search"></i>
+                <input type="text" id="constitutionSearch" placeholder="Search articles, rights, duties...">
+                <button class="clear-search" id="clearSearch" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="quick-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="rights">Rights</button>
+                <button class="filter-btn" data-filter="duties">Duties</button>
+                <button class="filter-btn" data-filter="equality">Equality</button>
+                <button class="filter-btn" data-filter="freedom">Freedom</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundamental Rights Categories -->
+    <section class="rights-categories" id="rights">
+        <div class="section-header-const">
+            <h2><i class="fas fa-balance-scale"></i> Fundamental Rights</h2>
+            <p>Six categories of rights guaranteed to all citizens</p>
+        </div>
+        
+        <div class="categories-grid">
+            <div class="category-card" data-category="equality">
+                <div class="category-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="fas fa-equals"></i>
+                </div>
+                <h3>Right to Equality</h3>
+                <p>Articles 14-18</p>
+                <div class="article-count">5 Articles</div>
+                <button class="expand-btn" onclick="toggleCategory('equality')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="category-card" data-category="freedom">
+                <div class="category-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="fas fa-dove"></i>
+                </div>
+                <h3>Right to Freedom</h3>
+                <p>Articles 19-22</p>
+                <div class="article-count">5 Articles</div>
+                <button class="expand-btn" onclick="toggleCategory('freedom')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="category-card" data-category="exploitation">
+                <div class="category-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Right against Exploitation</h3>
+                <p>Articles 23-24</p>
+                <div class="article-count">2 Articles</div>
+                <button class="expand-btn" onclick="toggleCategory('exploitation')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="category-card" data-category="religion">
+                <div class="category-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <i class="fas fa-pray"></i>
+                </div>
+                <h3>Right to Freedom of Religion</h3>
+                <p>Articles 25-28</p>
+                <div class="article-count">4 Articles</div>
+                <button class="expand-btn" onclick="toggleCategory('religion')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="category-card" data-category="cultural">
+                <div class="category-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                <h3>Cultural & Educational Rights</h3>
+                <p>Articles 29-30</p>
+                <div class="article-count">2 Articles</div>
+                <button class="expand-btn" onclick="toggleCategory('cultural')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <div class="category-card" data-category="remedies">
+                <div class="category-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h3>Right to Constitutional Remedies</h3>
+                <p>Article 32</p>
+                <div class="article-count">1 Article</div>
+                <button class="expand-btn" onclick="toggleCategory('remedies')">
+                    <span>View Articles</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Articles Section -->
+    <section class="articles-section" id="articlesSection">
+        <!-- Articles will be dynamically loaded here -->
+    </section>
+
+    <!-- Fundamental Duties -->
+    <section class="duties-section" id="duties">
+        <div class="section-header-const">
+            <h2><i class="fas fa-hands-helping"></i> Fundamental Duties</h2>
+            <p>Eleven duties of every citizen of India</p>
+        </div>
+        
+        <div class="duties-grid" id="dutiesGrid">
+            <!-- Duties will be loaded by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Did You Know Section -->
+    <section class="facts-section">
+        <div class="section-header-const">
+            <h2><i class="fas fa-lightbulb"></i> Did You Know?</h2>
+            <p>Interesting facts about the Indian Constitution</p>
+        </div>
+        
+        <div class="facts-grid">
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h4>Longest Constitution</h4>
+                <p>The Indian Constitution is the longest written constitution of any country in the world, with 395 articles in 22 parts and 12 schedules.</p>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-pen"></i>
+                </div>
+                <h4>Handwritten Beauty</h4>
+                <p>The original Constitution was handwritten by Prem Behari Narain Raizada in a flowing italic style, with each page beautifully decorated.</p>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Constituent Assembly</h4>
+                <p>The Constituent Assembly had 299 members who worked for 2 years, 11 months, and 18 days to draft the Constitution.</p>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h4>Borrowed Features</h4>
+                <p>The Constitution borrowed features from various countries: Parliamentary system from Britain, Fundamental Rights from USA, and more.</p>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h4>Multiple Languages</h4>
+                <p>The Constitution recognizes 22 official languages in the Eighth Schedule, promoting India's linguistic diversity.</p>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h4>Living Document</h4>
+                <p>The Constitution has been amended over 100 times since 1950, making it a living document that evolves with time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header-const">
+            <h2><i class="fas fa-history"></i> Constitutional Timeline</h2>
+            <p>Key milestones in India's constitutional journey</p>
+        </div>
+        
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1947</div>
+                    <h4>Independence Day</h4>
+                    <p>India gained independence from British rule on August 15, 1947</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1946-1949</div>
+                    <h4>Constituent Assembly</h4>
+                    <p>The Constituent Assembly drafted the Constitution over 2 years, 11 months, and 18 days</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-pen-fancy"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">November 26, 1949</div>
+                    <h4>Constitution Adopted</h4>
+                    <p>The Constitution of India was adopted by the Constituent Assembly</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">January 26, 1950</div>
+                    <h4>Republic Day</h4>
+                    <p>The Constitution came into effect, making India a sovereign democratic republic</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">1976</div>
+                    <h4>42nd Amendment</h4>
+                    <p>Added "Socialist" and "Secular" to the Preamble, and introduced Fundamental Duties</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-date">2002</div>
+                    <h4>86th Amendment</h4>
+                    <p>Made education a fundamental right for children aged 6-14 years (Article 21A)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+    <!-- End Interactive View -->
+
+
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top-const">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Floating Quick Actions -->
+    <div class="floating-actions" id="floatingActions">
+        <button class="fab-main" onclick="toggleFAB()">
+            <i class="fas fa-ellipsis-v"></i>
+        </button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" onclick="window.print()" title="Download PDF">
+                <i class="fas fa-download"></i>
+            </button>
+            <button class="fab-item" onclick="shareConstitution()" title="Share">
+                <i class="fas fa-share-alt"></i>
+            </button>
+            <button class="fab-item" onclick="document.getElementById('constitutionSearch').focus()" title="Search">
+                <i class="fas fa-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logos">
+                        <img src="BGT.png" alt="Beyond Guidance Logo" class="footer-logo-img">
+                        <img src="IICT.png" alt="Islamic Information Centre Logo" class="footer-logo-img">
+                    </div>
+                    <div class="footer-brand-text">
+                        <h3>Beyond Guidance</h3>
+                        <p>An Initiative by Islamic Information Centre</p>
+                    </div>
+                </div>
+                <div class="footer-description">
+                    <p>Empowering citizens with comprehensive access to government portals, schemes, and services. Making governance transparent and accessible for all.</p>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-credits">
+                    <p>Developed with <i class="fas fa-heart"></i> by <strong>Beyond Guidance</strong></p>
+                    <p class="footer-org">Islamic Information Centre © 2025</p>
+                </div>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" onclick="toggleView()" class="footer-link">
+                        <i class="fas fa-exchange-alt"></i> Toggle View
+                    </a>
+                    <a href="about.html" class="footer-link">
+                        <i class="fas fa-info-circle"></i> About Us
+                    </a>
+                    <a href="index.html" class="footer-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="constitution.js"></script>
+</body>
+</html>
